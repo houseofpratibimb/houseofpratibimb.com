@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>House of Pratibimb — Photo &amp; Films</title>
+<meta name="theme-color" content="#0a1e19">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,450&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pine:#0f2b24;
+    --pine-deep:#0a1e19;
+    --cream:#f6f1e7;
+    --cream-dim:#efe7d8;
+    --rose:#c98a82;
+    --rose-deep:#a86a63;
+    --gold:#b8912f;
+    --ink:#1c1c1a;
+    --serif: 'Fraunces', serif;
+    --sans: 'Jost', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--sans);
+    overflow-x:hidden;
+  }
+  body.modal-open{overflow:hidden;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+  a{color:inherit;}
+  img{display:block;width:100%;height:100%;object-fit:cover;}
+
+  .eyebrow{
+    font-family:var(--sans);
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    font-size:.68rem;
+    font-weight:500;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px clamp(20px,5vw,56px);
+    background:linear-gradient(to bottom, rgba(10,18,15,.55), transparent);
+    transition:background .4s ease, padding .3s ease;
+  }
+  header.nav.scrolled{
+    background:var(--pine-deep);
+    padding:12px clamp(20px,5vw,56px);
+    box-shadow:0 6px 24px rgba(0,0,0,.18);
+  }
+  .brand{
+    font-family:var(--serif);
+    color:var(--cream);
+    font-size:1.05rem;
+    letter-spacing:.04em;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    line-height:1;
+  }
+  .brand-text{display:flex; flex-direction:column; line-height:1;}
+  .brand-logo{
+    width:30px; height:30px;
+    object-fit:contain;
+    opacity:0;
+    animation:logoIn 1s ease .2s forwards;
+    filter:drop-shadow(0 0 6px rgba(201,138,130,.25));
+  }
+  @keyframes logoIn{
+    from{opacity:0; transform:scale(.8) rotate(-8deg);}
+    to{opacity:1; transform:scale(1) rotate(0);}
+  }
+  .brand small{
+    font-family:var(--sans);
+    letter-spacing:.3em;
+    font-size:.52rem;
+    color:var(--rose);
+    margin-top:5px;
+    text-transform:uppercase;
+  }
+  nav.links{display:flex; gap:32px;}
+  nav.links a{
+    color:var(--cream);
+    text-decoration:none;
+    font-size:.78rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    opacity:.85;
+    position:relative;
+    padding-bottom:4px;
+  }
+  nav.links a::after{
+    content:'';
+    position:absolute; left:0; bottom:0; height:1px; width:0;
+    background:var(--rose);
+    transition:width .3s ease;
+  }
+  nav.links a:hover::after{width:100%;}
+  .nav-cta{
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--rose); color:var(--cream);
+    background:transparent;
+    padding:8px 18px; border-radius:999px;
+    font-family:var(--sans);
+    font-size:.72rem; letter-spacing:.12em; text-transform:uppercase;
+    cursor:pointer;
+    transition:background .3s ease, color .3s ease;
+  }
+  .nav-cta:hover{background:var(--rose); color:var(--pine-deep);}
+  .nav-right{display:flex; align-items:center; gap:18px;}
+  .icon-link{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:36px; height:36px; border-radius:50%;
+    border:1px solid rgba(246,241,231,.35); color:var(--cream);
+    transition:border-color .3s ease, background .3s ease, transform .3s ease;
+  }
+  .icon-link:hover{border-color:var(--rose); background:rgba(201,138,130,.12); transform:translateY(-2px);}
+  .icon-link svg{width:16px; height:16px;}
+
+  /* ---------- WHATSAPP FLOAT ---------- */
+  .wa-float{
+    position:fixed; right:20px; bottom:22px; z-index:200;
+    width:56px; height:56px; border-radius:50%;
+    background:#25D366; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 26px -8px rgba(0,0,0,.5);
+    animation:waPulse 2.6s ease-in-out infinite;
+    text-decoration:none;
+  }
+  .wa-float svg{width:28px; height:28px; fill:#fff;}
+  @keyframes waPulse{
+    0%,100%{box-shadow:0 10px 26px -8px rgba(37,211,102,.7);}
+    50%{box-shadow:0 10px 34px -6px rgba(37,211,102,1);}
+  }
+  @media (prefers-reduced-motion: reduce){ .wa-float{animation:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:grid;
+    grid-template-columns: 1.15fr .85fr;
+  }
+  .hero-image{
+    position:relative;
+    overflow:hidden;
+    background:var(--pine-deep);
+  }
+  .hero-image img{
+    height:100%;
+    filter:saturate(1.03);
+  }
+  .hero-image::after{
+    content:'';
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(10,18,15,.15) 0%, rgba(10,18,15,0) 30%, rgba(10,18,15,.55) 100%);
+  }
+  .hero-copy{
+    background:var(--pine);
+    color:var(--cream);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:clamp(28px,6vw,80px);
+    position:relative;
+  }
+  .hero-copy .word{
+    font-family:var(--serif);
+    font-weight:450;
+    font-size:clamp(2.6rem, 5.2vw, 4.4rem);
+    line-height:1.02;
+    letter-spacing:-.01em;
+  }
+  .hero-copy .word em{
+    font-style:italic;
+    color:var(--rose);
+    font-weight:300;
+  }
+  .reflect-wrap{position:relative; display:inline-block;}
+  .reflect-wrap .mirror{
+    position:absolute;
+    left:0; top:100%;
+    transform:scaleY(-1);
+    width:100%;
+    -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.32), transparent 70%);
+    mask-image:linear-gradient(to bottom, rgba(0,0,0,.32), transparent 70%);
+    opacity:.55;
+    pointer-events:none;
+    user-select:none;
+  }
+  .hero-copy p.lede{
+    font-family:var(--sans);
+    font-weight:300;
+    font-size:1rem;
+    line-height:1.75;
+    color:var(--cream-dim);
+    max-width:38ch;
+    margin-top:26px;
+  }
+  @media (max-width: 820px){
+    .hero{grid-template-columns:1fr; grid-template-rows: 52vh auto;}
+  }
+
+  /* ---------- SECTION SHELLS ---------- */
+  section{padding:clamp(70px,10vw,120px) clamp(20px,6vw,56px);}
+  .section-head{
+    display:flex; align-items:flex-end; justify-content:space-between;
+    gap:24px; margin-bottom:48px; flex-wrap:wrap;
+  }
+  .section-head .eyebrow{color:var(--rose-deep);}
+  .section-head h2{
+    font-family:var(--serif); font-weight:450;
+    font-size:clamp(1.9rem, 3.4vw, 3rem);
+    margin-top:10px;
+    max-width:16ch;
+  }
+  .section-head p{
+    font-weight:300; color:#5b564c; max-width:34ch; font-size:.92rem; line-height:1.7;
+  }
+
+  /* ---------- BEST MOMENTS ---------- */
+  .triptych{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  .triptych figure{position:relative; overflow:hidden; border-radius:2px; aspect-ratio:4/5;}
+  .triptych figure img{transition:transform .8s cubic-bezier(.2,.7,.2,1);}
+  .triptych figure:hover img{transform:scale(1.06);}
+  @media (max-width:720px){ .triptych{grid-template-columns:1fr; }}
+
+  /* ---------- EMOTIONS FILMSTRIP ---------- */
+  .filmstrip-outer{background:var(--pine-deep); position:relative;}
+  .filmstrip-outer .section-head h2, .filmstrip-outer .section-head .eyebrow{color:var(--cream);}
+  .filmstrip-outer .section-head p{color:rgba(246,241,231,.65);}
+  .filmstrip{
+    display:flex; gap:16px; overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    padding-bottom:18px;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .filmstrip::-webkit-scrollbar{display:none;}
+  .filmstrip figure{
+    flex:0 0 auto; width:min(72vw, 340px);
+    aspect-ratio:3/4;
+    scroll-snap-align:center;
+    position:relative; overflow:hidden;
+    border:1px solid rgba(246,241,231,.14);
+  }
+  .strip-hint{
+    display:flex; align-items:center; gap:10px; margin-top:14px;
+    color:rgba(246,241,231,.5); font-size:.68rem; letter-spacing:.14em; text-transform:uppercase;
+  }
+  .strip-hint .arrow{display:inline-block; animation:nudge 1.8s ease-in-out infinite;}
+  @keyframes nudge{0%,100%{transform:translateX(0);}50%{transform:translateX(6px);}}
+
+  /* ---------- PORTRAIT + REFLECTION ---------- */
+  .portrait-block{display:grid; grid-template-columns: .9fr 1.1fr; gap:60px; align-items:center;}
+  .portrait-figure{position:relative;}
+  .portrait-figure .frame{position:relative; overflow:hidden; aspect-ratio:4/5; border-radius:2px;}
+  .portrait-figure .reflection{margin-top:6px; aspect-ratio:4/2; overflow:hidden; position:relative;}
+  .portrait-figure .reflection img{
+    transform:scaleY(-1);
+    -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.4), transparent 85%);
+    mask-image:linear-gradient(to bottom, rgba(0,0,0,.4), transparent 85%);
+  }
+  .portrait-text .quote{
+    font-family:var(--serif); font-style:italic; font-weight:450;
+    font-size:clamp(1.5rem,2.6vw,2.2rem);
+    line-height:1.4;
+    color:var(--pine);
+  }
+  .portrait-text .quote::before{content:'“'; color:var(--rose);}
+  .portrait-text .quote::after{content:'”'; color:var(--rose);}
+  .portrait-text p.attrib{margin-top:18px; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:#7a7568;}
+  @media (max-width:820px){ .portrait-block{grid-template-columns:1fr; gap:30px;} }
+
+  /* ---------- ENGAGEMENTS ---------- */
+  .eng-grid{display:grid; grid-template-columns: 1.3fr 1fr; grid-template-rows:auto auto; gap:14px;}
+  .eng-grid .big{grid-row:span 2; aspect-ratio:4/5; position:relative; overflow:hidden;}
+  .eng-grid .small{aspect-ratio:5/4; position:relative; overflow:hidden;}
+  .eng-grid .small img{object-position:center 20%;}
+  @media (max-width:720px){ .eng-grid{grid-template-columns:1fr;} .eng-grid .big{grid-row:auto; aspect-ratio:4/5;} }
+
+  /* ---------- ENQUIRE BLOCK ---------- */
+  .enquire-block{
+    text-align:center; max-width:560px; margin:0 auto;
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .enquire-title{
+    font-family:var(--serif); font-weight:450;
+    font-size:clamp(2rem,4vw,3rem);
+    margin:14px 0 18px; color:var(--pine);
+  }
+  .enquire-sub{color:#5b564c; font-size:.94rem; line-height:1.7; max-width:40ch; margin-bottom:34px;}
+  .enquire-actions{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;}
+  .btn-enquire{
+    background:var(--pine); color:var(--cream); border:0;
+    padding:15px 32px; border-radius:999px;
+    font-family:var(--sans);
+    font-size:.76rem; letter-spacing:.12em; text-transform:uppercase; font-weight:600;
+    cursor:pointer;
+    transition:background .3s ease, transform .3s ease;
+  }
+  .btn-enquire:hover{background:var(--rose-deep); transform:translateY(-2px);}
+  .btn-enquire-ghost{
+    display:inline-flex; align-items:center;
+    border:1px solid #25D366; color:#1c6b3f; padding:14px 26px; border-radius:999px;
+    text-decoration:none; font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; font-weight:500;
+    transition:background .3s ease;
+  }
+  .btn-enquire-ghost:hover{background:rgba(37,211,102,.12);}
+
+  /* ---------- CLOSING / CTA ---------- */
+  .closing{
+    position:relative; min-height:64vh; display:flex; align-items:center; justify-content:center;
+    text-align:center; overflow:hidden; padding:100px 20px;
+  }
+  .closing-bg{position:absolute; inset:0;}
+  .closing-bg img{object-position:center 20%;}
+  .closing-bg::after{content:''; position:absolute; inset:0; background:rgba(10,18,15,.72);}
+  .closing-inner{position:relative; z-index:2; color:var(--cream);}
+  .closing-inner .eyebrow{color:var(--rose);}
+  .closing-inner h2{
+    font-family:var(--serif); font-weight:450; font-size:clamp(2.1rem,4.4vw,3.6rem);
+    margin:14px 0 26px; max-width:16ch; margin-left:auto; margin-right:auto;
+  }
+  .closing-actions{display:flex; gap:16px; justify-content:center; flex-wrap:wrap;}
+  .btn-solid{
+    background:var(--rose); color:var(--pine-deep); padding:15px 28px; border-radius:999px;
+    text-decoration:none; font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; font-weight:600;
+    transition:background .3s ease;
+  }
+  .btn-solid:hover{background:var(--cream);}
+  .btn-ghost{
+    border:1px solid rgba(246,241,231,.5); color:var(--cream); padding:15px 34px; border-radius:999px;
+    text-decoration:none; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase;
+    transition:border-color .3s ease, background .3s ease;
+  }
+  .btn-ghost:hover{background:rgba(246,241,231,.1); border-color:var(--cream);}
+
+  footer{
+    background:var(--pine-deep); color:rgba(246,241,231,.6);
+    padding:36px clamp(20px,6vw,56px);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+    font-size:.76rem;
+  }
+  footer .brand{font-size:.85rem;}
+  footer a{text-decoration:none; color:rgba(246,241,231,.75);}
+  .admin-link{color:rgba(246,241,231,.45);}
+  .admin-link:hover{color:var(--rose);}
+
+  /* reveal on scroll */
+  .reveal{opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1; transform:none;}
+
+  /* ---------- INQUIRY POP-UP MODAL (CRM + SHEETS + TELEGRAM) ---------- */
+  .modal-backdrop{
+    position:fixed; inset:0; z-index:500;
+    background:rgba(6,16,13,.84);
+    backdrop-filter:blur(8px);
+    display:none; align-items:center; justify-content:center; padding:16px;
+  }
+  .modal-backdrop.active{display:flex;}
+  .modal-card{
+    background:var(--cream); color:var(--ink);
+    width:100%; max-width:500px; max-height:92svh; overflow-y:auto;
+    border-radius:12px; padding:32px 28px; position:relative;
+    box-shadow:0 28px 60px rgba(0,0,0,.45);
+  }
+  .modal-close{
+    position:absolute; top:14px; right:18px;
+    background:none; border:0; font-size:1.6rem; color:#7a7568; cursor:pointer;
+  }
+  .progress-bar{height:4px; background:#e2d9c6; border-radius:99px; overflow:hidden; margin-bottom:24px;}
+  .progress-fill{height:100%; background:var(--pine); width:20%; transition:width .3s ease;}
+  .step{display:none;}
+  .step.active{display:block;}
+  .step h3{font-family:var(--serif); font-size:1.55rem; font-weight:450; color:var(--pine); margin:8px 0 6px;}
+  .step p.hint{font-size:.88rem; color:#6b6559; margin-bottom:20px;}
+  .option-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:22px;}
+  .option-grid.single-col{grid-template-columns:1fr;}
+  .opt-btn{
+    border:1px solid #d5cab4; background:#fffdf9; padding:13px 14px; border-radius:8px;
+    text-align:left; font-family:var(--sans); font-size:.9rem; cursor:pointer; transition:all .2s ease;
+  }
+  .opt-btn:hover, .opt-btn.selected{border-color:var(--pine); background:var(--pine); color:var(--cream);}
+  .field-group{margin-bottom:16px; text-align:left;}
+  .field-group label{
+    display:block; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase;
+    color:#5b564c; margin-bottom:6px; font-weight:500;
+  }
+  .field-group input{
+    width:100%; padding:12px 14px; border:1px solid #d5cab4; border-radius:8px;
+    font-family:var(--sans); font-size:.95rem; background:#fffdf9;
+  }
+  .modal-nav{display:flex; justify-content:space-between; align-items:center; margin-top:22px; gap:12px;}
+  .btn-back{
+    background:none; border:1px solid #cfc3ad; padding:11px 20px; border-radius:999px;
+    font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; color:#5b564c;
+  }
+  .btn-next{
+    margin-left:auto; background:var(--pine); color:var(--cream); border:0;
+    padding:12px 26px; border-radius:999px;
+    font-size:.74rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; cursor:pointer;
+  }
+  .btn-next:disabled{opacity:.45; cursor:not-allowed;}
+  .error-msg{color:#b03a2e; font-size:.82rem; margin-top:8px; display:none;}
+  .success-view{text-align:center; padding:16px 6px;}
+  .check-circle{
+    width:58px; height:58px; border-radius:50%;
+    background:var(--pine); color:var(--rose);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.6rem; margin:0 auto 18px;
+  }
+  .modal-done-btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    background:var(--rose); color:var(--pine-deep); border:0;
+    padding:14px 30px; border-radius:999px;
+    font-family:var(--sans); font-size:.76rem; font-weight:600;
+    letter-spacing:.16em; text-transform:uppercase; cursor:pointer;
+  }
+
+  @media (max-width:720px){
+    nav.links{display:none;}
+    .icon-link{width:32px; height:32px;}
+    .nav-cta{padding:7px 14px; font-size:.64rem;}
+    .nav-right{gap:10px;}
+    .brand-logo{width:24px; height:24px;}
+    .brand-text{font-size:.9rem;}
+  }
+  @media (max-width:400px){
+    .brand-text small{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="brand">
+    <img class="brand-logo" src="images/logo.png" alt="House of Pratibimb logo">
+    <div class="brand-text">House of Pratibimb<small>Photo &amp; Films</small></div>
+  </div>
+  <nav class="links">
+    <a href="#moments">Portfolio</a>
+    <a href="#engagements">Engagements</a>
+    <a href="#packages">Enquire</a>
+    <a href="#our-gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-right">
+    <a class="icon-link" href="https://www.instagram.com/houseofpratibimb?igsh=Z3dmYmJndjU5YnYx" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+    </a>
+    <button class="nav-cta" type="button" onclick="openModal()">Inquire Now</button>
+  </div>
+</header>
+
+<a class="wa-float" href="https://wa.me/917559353915?text=Can%20I%20get%20more%20information%20about%20houseofpratibimb%20photo%20and%20films" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.697 4.61 1.902 6.478L4 29l7.723-1.867A11.94 11.94 0 0 0 16 27c6.627 0 12-5.373 12-12S22.628 3 16.001 3zm0 21.75c-1.98 0-3.834-.55-5.41-1.505l-.388-.23-4.583 1.107 1.14-4.47-.253-.4A9.72 9.72 0 0 1 5.25 15c0-5.937 4.813-10.75 10.75-10.75S26.75 9.063 26.75 15 21.938 24.75 16 24.75zm5.94-8.05c-.325-.163-1.926-.95-2.224-1.06-.298-.11-.515-.163-.732.163-.217.325-.84 1.06-1.03 1.278-.19.217-.38.244-.705.081-.325-.163-1.373-.506-2.615-1.612-.967-.862-1.62-1.927-1.81-2.253-.19-.325-.02-.5.143-.663.147-.146.325-.38.488-.57.163-.19.217-.325.325-.542.108-.217.054-.407-.027-.57-.081-.163-.732-1.762-1.003-2.414-.264-.635-.532-.55-.732-.56l-.624-.011c-.217 0-.57.081-.868.407-.298.325-1.137 1.11-1.137 2.708 0 1.598 1.164 3.142 1.327 3.36.163.217 2.29 3.497 5.548 4.905.775.335 1.38.535 1.851.685.778.247 1.486.212 2.046.129.624-.093 1.926-.787 2.198-1.547.271-.76.271-1.412.19-1.548-.081-.135-.298-.217-.623-.38z"/></svg>
+</a>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <div class="hero-image">
+    <img src="images/hero.jpg" alt="Bride and groom portrait">
+  </div>
+  <div class="hero-copy">
+    <div class="reflect-wrap">
+      <div class="word">We are<br><em>House of</em><br>Pratibimb</div>
+      <div class="mirror word" aria-hidden="true">We are<br><em>House of</em><br>Pratibimb</div>
+    </div>
+    <p class="lede">We love capturing moments — small ones, big ones, intentional ones, unplanned ones, and everything else in between. Specialists in engagement shoots, weddings &amp; pre-wedding stories.</p>
+  </div>
+</section>
+
+<!-- BEST MOMENTS -->
+<section id="moments">
+  <div class="section-head reveal">
+    <div>
+      <span class="eyebrow">01 — The Gallery</span>
+      <h2>Your Best Moments</h2>
+    </div>
+    <p>A quick look at the kind of light, colour and emotion we chase — pulled straight from real weddings we've shot.</p>
+  </div>
+  <div class="triptych reveal">
+    <figure><img src="images/best1new.jpg" alt="Bride in pink lehenga"></figure>
+    <figure><img src="images/best2new.jpg" alt="Bride in bridal veil"></figure>
+    <figure><img src="images/best3new.jpg" alt="Couple in traditional wear"></figure>
+  </div>
+</section>
+
+<!-- EMOTIONS FILMSTRIP -->
+<section class="filmstrip-outer">
+  <div class="section-head reveal">
+    <div>
+      <span class="eyebrow" style="color:var(--rose);">02 — In Motion</span>
+      <h2>Capturing Emotions in Weddings</h2>
+    </div>
+    <p>Every ceremony has its own rhythm. We stay close enough to catch the moments that happen only once.</p>
+  </div>
+  <div class="filmstrip reveal">
+    <figure><img src="images/em2.jpg" alt="Wedding celebration"></figure>
+    <figure><img src="images/em3.jpg" alt="Couple embrace"></figure>
+    <figure><img src="images/em4.jpg" alt="Bride and groom laughing"></figure>
+    <figure><img src="images/em5.jpg" alt="Bridal jewellery detail"></figure>
+    <figure><img src="images/em6.jpg" alt="Ceremony ritual moment"></figure>
+  </div>
+  <div class="strip-hint"><span>Swipe through the story</span><span class="arrow">→</span></div>
+</section>
+
+<!-- PORTRAIT / QUOTE -->
+<section>
+  <div class="portrait-block">
+    <div class="portrait-figure reveal">
+      <div class="frame"><img src="images/portrait.jpg" alt="Bridal portrait"></div>
+      <div class="reflection" aria-hidden="true"><img src="images/portrait.jpg" alt=""></div>
+    </div>
+    <div class="portrait-text reveal">
+      <span class="eyebrow" style="color:var(--rose-deep);">03 — Framed By Us</span>
+      <p class="quote" style="margin-top:16px;">Together is a beautiful place to be.</p>
+      <p class="attrib">Precious moments, framed by us</p>
+    </div>
+  </div>
+</section>
+
+<!-- DUO STRIP -->
+<section style="padding-top:0;">
+  <div class="triptych reveal" style="grid-template-columns:1fr 1fr;">
+    <figure><img src="images/duo1.jpg" alt="Wedding hands ritual"></figure>
+    <figure><img src="images/duo2.jpg" alt="Bride with bridesmaids"></figure>
+  </div>
+</section>
+
+<!-- ENGAGEMENTS -->
+<section id="engagements">
+  <div class="section-head reveal">
+    <div>
+      <span class="eyebrow">04 — Engagement Shoots</span>
+      <h2>Before the Big Day</h2>
+    </div>
+    <p>Softer, quieter, just the two of you — the engagement shoot is where we get to know each other before the wedding.</p>
+  </div>
+  <div class="eng-grid reveal">
+    <figure class="big"><img src="images/eng1.jpg" alt="Engagement portrait"></figure>
+    <figure class="small"><img src="images/eng2.jpg" alt="Couple walking path"></figure>
+    <figure class="small"><img src="images/eng3.jpg" alt="Black and white portrait"></figure>
+  </div>
+</section>
+
+<!-- ENQUIRE -->
+<section id="packages" style="background:var(--cream-dim);">
+  <div class="enquire-block reveal">
+    <span class="eyebrow" style="color:var(--rose-deep);">05 — Let's Plan Your Day</span>
+    <h2 class="enquire-title">Tell Us About<br>Your Celebration</h2>
+    <p class="enquire-sub">Share your date, venue and vibe — we'll log your inquiry directly to our CRM &amp; team alerts and get back with the right coverage plan.</p>
+    <div class="enquire-actions">
+      <button class="btn-enquire" type="button" onclick="openModal()">Inquire Now →</button>
+      <a class="btn-enquire-ghost" href="https://wa.me/917559353915?text=Can%20I%20get%20more%20information%20about%20houseofpratibimb%20photo%20and%20films" target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32" width="16" height="16" fill="currentColor" style="margin-right:6px; vertical-align:-3px;"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.697 4.61 1.902 6.478L4 29l7.723-1.867A11.94 11.94 0 0 0 16 27c6.627 0 12-5.373 12-12S22.628 3 16.001 3zm0 21.75c-1.98 0-3.834-.55-5.41-1.505l-.388-.23-4.583 1.107 1.14-4.47-.253-.4A9.72 9.72 0 0 1 5.25 15c0-5.937 4.813-10.75 10.75-10.75S26.75 9.063 26.75 15 21.938 24.75 16 24.75zm5.94-8.05c-.325-.163-1.926-.95-2.224-1.06-.298-.11-.515-.163-.732.163-.217.325-.84 1.06-1.03 1.278-.19.217-.38.244-.705.081-.325-.163-1.373-.506-2.615-1.612-.967-.862-1.62-1.927-1.81-2.253-.19-.325-.02-.5.143-.663.147-.146.325-.38.488-.57.163-.19.217-.325.325-.542.108-.217.054-.407-.027-.57-.081-.163-.732-1.762-1.003-2.414-.264-.635-.532-.55-.732-.56l-.624-.011c-.217 0-.57.081-.868.407-.298.325-1.137 1.11-1.137 2.708 0 1.598 1.164 3.142 1.327 3.36.163.217 2.29 3.497 5.548 4.905.775.335 1.38.535 1.851.685.778.247 1.486.212 2.046.129.624-.093 1.926-.787 2.198-1.547.271-.76.271-1.412.19-1.548-.081-.135-.298-.217-.623-.38z"/></svg>WhatsApp Instead
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- OUR GALLERY CTA -->
+<section id="our-gallery" style="position:relative; background:linear-gradient(rgba(10,30,25,.76), rgba(10,30,25,.82)), url('images/gallery.hero.jpeg') center/cover no-repeat; color:#f6f1e7; padding:clamp(84px,11vw,130px) clamp(20px,6vw,56px);">
+  <div style="position:relative; z-index:2; max-width:720px; margin:0 auto; text-align:center;">
+    <span class="eyebrow" style="color:#c98a82;">06 — Our Gallery</span>
+    <h2 style="font-family:'Fraunces',serif; font-weight:450; font-size:clamp(2rem,4vw,3.1rem); margin:14px 0 16px; line-height:1.15;">
+      Explore Full <em style="font-style:italic; font-weight:300; color:#c98a82;">Wedding Stories</em>
+    </h2>
+    <p style="color:rgba(246,241,231,.82); font-size:.98rem; line-height:1.75; max-width:44ch; margin:0 auto 32px; font-weight:300;">
+      See complete couple albums, candid moments, and editorial frames beyond this page — tap below to open our full gallery.
+    </p>
+    <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+      <a class="btn-solid" style="padding:15px 34px; font-size:.76rem;" href="https://houseofpratibimb.github.io/ourgallery.hop/" target="_blank" rel="noopener">
+        Our Gallery →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING CTA -->
+<section class="closing" id="contact" style="padding-left:0; padding-right:0;">
+  <div class="closing-bg">
+    <img src="images/bw_close.jpg" alt="Black and white wedding close-up">
+  </div>
+  <div class="closing-inner">
+    <span class="eyebrow">Let's Talk</span>
+    <h2>Hire us to capture<br>your special moments</h2>
+    <div class="closing-actions">
+      <a class="btn-solid" href="tel:+917559353915">Call +91 75593 53915</a>
+      <a class="btn-ghost" href="https://wa.me/917559353915?text=Can%20I%20get%20more%20information%20about%20houseofpratibimb%20photo%20and%20films" target="_blank" rel="noopener">WhatsApp Us</a>
+      <a class="btn-ghost" href="https://www.instagram.com/houseofpratibimb?igsh=Z3dmYmJndjU5YnYx" target="_blank" rel="noopener">@houseofpratibimb</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">House of Pratibimb</div>
+  <div>Photo &amp; Films — Weddings · Engagements · Pre-Wedding</div>
+  <div>
+    <a href="mailto:houseofpratibimb@gmail.com">houseofpratibimb@gmail.com</a>
+    &nbsp;·&nbsp;
+    <a class="admin-link" href="admin.html" title="Team Login">Team Portal</a>
+  </div>
+</footer>
+
+<!-- POP-UP MODAL: Starts directly on Step 1 -->
+<div class="modal-backdrop" id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="modalStepTitle">
+  <div class="modal-card">
+    <button class="modal-close" type="button" onclick="closeModal()" aria-label="Close">&times;</button>
+
+    <div id="formContainer">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="step active" data-step="1">
+        <span class="eyebrow" style="color:var(--rose-deep);">Step 1 of 5</span>
+        <h3 id="modalStepTitle">Which celebration are we capturing?</h3>
+        <p class="hint">Select the main function or occasion.</p>
+        <div class="option-grid" id="occasionOptions">
+          <button type="button" class="opt-btn" data-val="Wedding">Wedding</button>
+          <button type="button" class="opt-btn" data-val="Pre-Wedding / Engagement">Pre-Wedding / Engagement</button>
+          <button type="button" class="opt-btn" data-val="Reception">Reception</button>
+          <button type="button" class="opt-btn" data-val="Haldi & Mehendi">Haldi &amp; Mehendi</button>
+          <button type="button" class="opt-btn" data-val="Complete Wedding Suite">Complete Wedding Suite</button>
+          <button type="button" class="opt-btn" data-val="Custom Event">Custom Event</button>
+        </div>
+        <div class="modal-nav">
+          <button type="button" class="btn-next" onclick="nextStep(1)">Continue →</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="2">
+        <span class="eyebrow" style="color:var(--rose-deep);">Step 2 of 5</span>
+        <h3>When is your event &amp; how many days?</h3>
+        <p class="hint">Choose your primary event date and coverage duration.</p>
+        <div class="field-group">
+          <label for="eventDate">Primary Event Date</label>
+          <input type="date" id="eventDate" required>
+        </div>
+        <div class="field-group">
+          <label>Number of Days</label>
+          <div class="option-grid" id="daysOptions">
+            <button type="button" class="opt-btn" data-val="Single Day">Single Day</button>
+            <button type="button" class="opt-btn" data-val="2 Days">2 Days</button>
+            <button type="button" class="opt-btn" data-val="3 Days">3 Days</button>
+            <button type="button" class="opt-btn" data-val="4 Days">4 Days</button>
+            <button type="button" class="opt-btn" data-val="Custom Event">Custom Event</button>
+          </div>
+        </div>
+        <div class="modal-nav">
+          <button type="button" class="btn-back" onclick="prevStep(2)">← Back</button>
+          <button type="button" class="btn-next" onclick="nextStep(2)">Continue →</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="3">
+        <span class="eyebrow" style="color:var(--rose-deep);">Step 3 of 5</span>
+        <h3>Where is the celebration taking place?</h3>
+        <p class="hint">Enter your city, region, or venue name.</p>
+        <div class="field-group">
+          <label for="eventLocation">City / Venue Location</label>
+          <input type="text" id="eventLocation" placeholder="e.g., Thane, Mumbai, Lonavala, Pune...">
+        </div>
+        <div class="modal-nav">
+          <button type="button" class="btn-back" onclick="prevStep(3)">← Back</button>
+          <button type="button" class="btn-next" onclick="nextStep(3)">Continue →</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="4">
+        <span class="eyebrow" style="color:var(--rose-deep);">Step 4 of 5</span>
+        <h3>Estimated Photography &amp; Film Budget</h3>
+        <p class="hint">This helps us match you with the ideal team &amp; deliverables.</p>
+        <div class="option-grid single-col" id="budgetOptions">
+          <button type="button" class="opt-btn" data-val="₹60k – ₹1L">₹60,000 – ₹1,00,000</button>
+          <button type="button" class="opt-btn" data-val="₹1L – ₹1.8L">₹1,00,000 – ₹1,80,000</button>
+          <button type="button" class="opt-btn" data-val="₹1.8L – ₹3L">₹1,80,000 – ₹3,00,000</button>
+          <button type="button" class="opt-btn" data-val="₹3L+">₹3,00,000+</button>
+        </div>
+        <div class="modal-nav">
+          <button type="button" class="btn-back" onclick="prevStep(4)">← Back</button>
+          <button type="button" class="btn-next" onclick="nextStep(4)">Continue →</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="5">
+        <span class="eyebrow" style="color:var(--rose-deep);">Final Step</span>
+        <h3>Where should we send your quote?</h3>
+        <p class="hint">Our team will reach out promptly with availability &amp; package details.</p>
+        <div class="field-group">
+          <label for="clientName">Your Full Name (Bride / Groom / Family)</label>
+          <input type="text" id="clientName" placeholder="e.g., Rohan & Priya">
+        </div>
+        <div class="field-group">
+          <label for="clientPhone">WhatsApp / Phone Number</label>
+          <input type="tel" id="clientPhone" placeholder="e.g., +91 98765 43210">
+        </div>
+        <div class="modal-nav">
+          <button type="button" class="btn-back" onclick="prevStep(5)">← Back</button>
+          <button type="button" class="btn-next" id="submitBtn" onclick="submitInquiry()">Send Inquiry</button>
+        </div>
+      </div>
+
+      <p class="error-msg" id="stepError">Please select or fill in the required detail to continue.</p>
+    </div>
+
+    <div class="success-view" id="successContainer" style="display:none;">
+      <div class="check-circle">✓</div>
+      <span class="eyebrow" style="color:var(--rose-deep);">Inquiry Received</span>
+      <h3 style="font-family:var(--serif); font-size:1.7rem; color:var(--pine); margin:10px 0 12px;">
+        Your details are submitted!
+      </h3>
+      <p style="color:#5b564c; line-height:1.7; font-size:.96rem; margin-bottom:24px;">
+        Our <strong>House of Pratibimb</strong> team will respond to you ASAP. Thank you for your patience — have a great day!
+      </p>
+      <button type="button" class="modal-done-btn" onclick="closeModal()">Done</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDAxd2eKyrYeZNP_4bdo85LhVUSKovQWps",
+    authDomain: "house-of-pratibimb-crm.firebaseapp.com",
+    projectId: "house-of-pratibimb-crm",
+    storageBucket: "house-of-pratibimb-crm.firebasestorage.app",
+    messagingSenderId: "920145682593",
+    appId: "1:920145682593:web:ffc401965c5d4fde5c10e0",
+    measurementId: "G-EHYD1E5KXJ"
+  };
+
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz0y7gyJvqezBAKnqbsGEhZmh0dV4j8H_RBoh7tfliIrjbdw-y71gj_8Q8yNhGYykkx/exec";
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  const formData = { occasion: '', eventDate: '', days: '', location: '', budget: '', name: '', phone: '' };
+
+  function bindOptionGroup(containerId, key) {
+    const container = document.getElementById(containerId);
+    container.querySelectorAll('.opt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        container.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        formData[key] = btn.dataset.val;
+        document.getElementById('stepError').style.display = 'none';
+      });
+    });
+  }
+  bindOptionGroup('occasionOptions', 'occasion');
+  bindOptionGroup('daysOptions', 'days');
+  bindOptionGroup('budgetOptions', 'budget');
+
+  function showStep(n) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.querySelector(`.step[data-step="${n}"]`).classList.add('active');
+    document.getElementById('progressFill').style.width = `${n * 20}%`;
+    document.getElementById('stepError').style.display = 'none';
+  }
+
+  function resetModalForm() {
+    Object.keys(formData).forEach(k => { formData[k] = ''; });
+    document.querySelectorAll('#inquiryModal .opt-btn').forEach(b => b.classList.remove('selected'));
+    document.getElementById('eventDate').value = '';
+    document.getElementById('eventLocation').value = '';
+    document.getElementById('clientName').value = '';
+    document.getElementById('clientPhone').value = '';
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Send Inquiry';
+    document.getElementById('successContainer').style.display = 'none';
+    document.getElementById('formContainer').style.display = 'block';
+    showStep(1);
+  }
+
+  window.openModal = () => {
+    document.getElementById('inquiryModal').classList.add('active');
+    document.body.classList.add('modal-open');
+  };
+
+  window.closeModal = () => {
+    const wasSubmitted = document.getElementById('successContainer').style.display === 'block';
+    document.getElementById('inquiryModal').classList.remove('active');
+    document.body.classList.remove('modal-open');
+    if (wasSubmitted) resetModalForm();
+  };
+
+  document.getElementById('inquiryModal').addEventListener('click', (e) => {
+    if (e.target.id === 'inquiryModal') window.closeModal();
+  });
+
+  window.nextStep = (current) => {
+    const err = document.getElementById('stepError');
+    if (current === 1 && !formData.occasion) { err.style.display = 'block'; return; }
+    if (current === 2) {
+      formData.eventDate = document.getElementById('eventDate').value;
+      if (!formData.eventDate || !formData.days) { err.style.display = 'block'; return; }
+    }
+    if (current === 3) {
+      formData.location = document.getElementById('eventLocation').value.trim();
+      if (!formData.location) { err.style.display = 'block'; return; }
+    }
+    if (current === 4 && !formData.budget) { err.style.display = 'block'; return; }
+    showStep(current + 1);
+  };
+
+  window.prevStep = (current) => showStep(current - 1);
+
+  window.submitInquiry = async () => {
+    const err = document.getElementById('stepError');
+    formData.name = document.getElementById('clientName').value.trim();
+    formData.phone = document.getElementById('clientPhone').value.trim();
+    if (!formData.name || !formData.phone) { err.style.display = 'block'; return; }
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    const arrivedAtMs = Date.now();
+    const arrivedFormatted = new Date(arrivedAtMs).toLocaleString('en-IN', {
+      day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true
+    });
+
+    const leadPayload = {
+      ...formData,
+      source: 'Main Website Pop-up',
+      status: 'New',
+      arrivedAtMs,
+      arrivedFormatted
+    };
+
+    try {
+      await addDoc(collection(db, "inquiries"), {
+        ...leadPayload,
+        createdAt: serverTimestamp()
+      });
+
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(leadPayload)
+      }).catch(webhookErr => console.warn("Webhook error:", webhookErr));
+
+      document.getElementById('formContainer').style.display = 'none';
+      document.getElementById('successContainer').style.display = 'block';
+    } catch (e) {
+      alert("Submission error. Please check your Firebase Firestore rules.");
+      btn.disabled = false;
+      btn.textContent = 'Send Inquiry';
+    }
+  };
+</script>
+</body>
+</html>
